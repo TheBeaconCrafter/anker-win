@@ -22,7 +22,14 @@ if ($running) {
     $running | Stop-Process -Force
     $running | Wait-Process -Timeout 10
 }
-if (Test-Path $target) { Remove-Item $target -Recurse -Force }
+# Windows can keep files locked for a moment after the app has closed.
+for ($attempt = 1; Test-Path $target; $attempt++) {
+    try { Remove-Item $target -Recurse -Force }
+    catch {
+        if ($attempt -ge 20) { throw }
+        Start-Sleep -Milliseconds 500
+    }
+}
 
 if ($Uninstall) {
     if (Test-Path $shortcut) { Remove-Item $shortcut }
