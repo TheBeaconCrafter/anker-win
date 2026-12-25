@@ -46,11 +46,12 @@ prebuilt download yet.
 git clone https://github.com/TheBeaconCrafter/anker-win
 cd anker-win
 dotnet publish src/AnkerWin -c Release -r win-x64 -o artifacts/AnkerWin
-.\artifacts\AnkerWin\AnkerWin.exe
+powershell -ExecutionPolicy Bypass -File tools/install.ps1
 ```
 
-On an ARM PC, use `win-arm64` instead of `win-x64`. The published folder runs without .NET installed, so
-you can move it wherever you like.
+This installs AnkerWin for your user account, adds it to the Start menu and opens it. On an ARM PC, use
+`win-arm64` instead of `win-x64`. To update, pull and run the last two commands again. To remove it, go to
+**Settings > Apps > Installed apps**.
 
 ## Use
 
