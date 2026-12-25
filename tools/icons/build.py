@@ -5,7 +5,6 @@
 """
 import io
 import pathlib
-import re
 
 import resvg_py
 from PIL import Image
@@ -14,36 +13,24 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "src/AnkerWin/Assets"
 APP_SIZES = [16, 20, 24, 32, 40, 48, 64, 128, 256]
 TRAY_SIZES = [16, 20, 24, 28, 32, 40, 48, 64]
-# Below this size the equalizer bars turn to mush, so they are left out.
-SMALLEST_WITH_BARS = 32
 
 
 def app_svg(size):
     svg = (ROOT / "assets/icon.svg").read_text()
-    if size < SMALLEST_WITH_BARS:
-        svg = re.sub(r'<g id="bars".*?</g>', "", svg, flags=re.S)
-        svg = svg.replace('stroke-width="16"', 'stroke-width="20"')
     return svg.replace("<svg ", f'<svg width="{size}" height="{size}" ', 1)
 
 
 def tray_svg(size, color):
-    """Drawn for each size with edges on whole pixels, so it stays sharp in the taskbar."""
-    unit = size / 16
-    left = round(unit)
-    top = round(unit)
-    bottom = size - round(1.5 * unit)
-    band = round(1.5 * unit * 2) / 2
-    cup_width = round(3.25 * unit)
-    cup_top = round(8 * unit)
-    right = size - left
-    inset = round(0.75 * unit) + band / 2
-    radius = (right - left) / 2 - inset
-    middle = top + band / 2 + radius
-    cup = f'y="{cup_top}" width="{cup_width}" height="{bottom - cup_top}" rx="{1.25 * unit}"'
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}">
-      <path d="M{left + inset} {cup_top + unit}V{middle}a{radius} {radius} 0 0 1 {2 * radius} 0V{cup_top + unit}"
-        fill="none" stroke="{color}" stroke-width="{band}"/>
-      <g fill="{color}"><rect x="{left}" {cup}/><rect x="{right - cup_width}" {cup}/></g></svg>"""
+    """Keep the arch light and the inward tilt visible at taskbar scale."""
+    band = 1.25 if size == 16 else 1.4
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}"
+        viewBox="0 0 16 16" fill="{color}">
+      <path d="M1.9 10C.4 5 3.6 {1 + band / 2} 8 {1 + band / 2}
+               S15.6 5 14.1 10" fill="none" stroke="{color}" stroke-width="{band}"/>
+      <path id="cup" transform="translate(4 11) rotate(-21)"
+        d="M.6-3.35Q1.8-3.35 1.8-2V2Q1.8 3.35 .6 3.35C-1.7 3.35-2.6 2-2.6 0S-1.7-3.35 .6-3.35Z"/>
+      <use href="#cup" transform="translate(16) scale(-1 1)"/>
+    </svg>"""
 
 
 def render(svg):
