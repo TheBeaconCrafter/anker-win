@@ -58,7 +58,8 @@ This installs AnkerWin for your user account, adds it to the Start menu and open
 1. Pair and connect your headphones in Windows Bluetooth settings.
 2. Click the headphones icon in the tray. Windows may put it behind the **^** arrow at first; drag it
    onto the taskbar to keep it visible.
-3. Right-click the icon to start AnkerWin with Windows, or to exit.
+3. To start AnkerWin with Windows, turn it on under **More headphone settings** or in the icon's
+   right-click menu. You can also exit from that menu.
 
 Click anywhere else or press <kbd>Esc</kbd> to close the flyout.
 

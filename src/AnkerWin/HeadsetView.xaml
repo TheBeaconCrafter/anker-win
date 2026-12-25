@@ -190,6 +190,11 @@
                         <TextBlock Text="Announce battery at power on" VerticalAlignment="Center" />
                         <ToggleSwitch x:Name="AlertSwitch" Style="{StaticResource Switch}" AutomationProperties.Name="Announce battery at power on" Toggled="OnAlertToggled" />
                     </Grid>
+                    <Border Style="{StaticResource Divider}" Margin="-16,-4" />
+                    <Grid>
+                        <TextBlock Text="Start with Windows" VerticalAlignment="Center" />
+                        <ToggleSwitch x:Name="StartupSwitch" Style="{StaticResource Switch}" AutomationProperties.Name="Start with Windows" Toggled="OnStartupToggled" />
+                    </Grid>
                     <TextBlock x:Name="AboutText" Style="{StaticResource Caption}" />
                 </StackPanel>
             </ScrollViewer>

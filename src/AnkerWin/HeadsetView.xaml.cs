@@ -219,6 +219,14 @@ public sealed partial class HeadsetView : UserControl
 
     private void ShowPage(bool more)
     {
+        if (more)
+        {
+            // Read each time, since the tray menu and Task Manager can change it too.
+            _refreshing = true;
+            StartupSwitch.IsOn = StartupRegistration.IsEnabled;
+            _refreshing = false;
+        }
+
         MainPage.Visibility = Visible(!more);
         MorePage.Visibility = Visible(more);
         LayoutChanged?.Invoke();
@@ -286,6 +294,11 @@ public sealed partial class HeadsetView : UserControl
 
     private void OnAlertToggled(object sender, RoutedEventArgs e) =>
         Edit(s => s with { BatteryAlert = AlertSwitch.IsOn });
+
+    private void OnStartupToggled(object sender, RoutedEventArgs e)
+    {
+        if (!_refreshing) StartupRegistration.IsEnabled = StartupSwitch.IsOn;
+    }
 
     private void OnPowerPicked(object sender, SelectionChangedEventArgs e)
     {
