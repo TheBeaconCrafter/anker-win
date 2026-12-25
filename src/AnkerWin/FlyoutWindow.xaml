@@ -1,0 +1,39 @@
+<Window
+    x:Class="AnkerWin.FlyoutWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AnkerWin"
+    Title="AnkerWin">
+    <Window.SystemBackdrop>
+        <DesktopAcrylicBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="Root" Width="360" VerticalAlignment="Top">
+        <Grid.KeyboardAccelerators>
+            <KeyboardAccelerator Key="Escape" Invoked="OnEscape" />
+        </Grid.KeyboardAccelerators>
+        <Grid.RenderTransform>
+            <TranslateTransform x:Name="Slide" />
+        </Grid.RenderTransform>
+        <Grid.Resources>
+            <Storyboard x:Name="Entrance">
+                <DoubleAnimation Storyboard.TargetName="Slide" Storyboard.TargetProperty="Y" From="48" To="0" Duration="0:0:0.25">
+                    <DoubleAnimation.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                    </DoubleAnimation.EasingFunction>
+                </DoubleAnimation>
+                <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.15" />
+            </Storyboard>
+        </Grid.Resources>
+
+        <!-- Shown when there is nothing to control -->
+        <StackPanel x:Name="EmptyPanel" Padding="24,32" Spacing="8">
+            <FontIcon Glyph="&#xE7F6;" FontSize="32" Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.AccessibilityView="Raw" />
+            <TextBlock x:Name="EmptyTitle" Style="{ThemeResource BodyStrongTextBlockStyle}" HorizontalAlignment="Center" TextAlignment="Center" />
+            <TextBlock x:Name="EmptyText" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
+            <Button x:Name="EmptyButton" HorizontalAlignment="Center" Margin="0,8,0,0" Click="OnEmptyButton" />
+        </StackPanel>
+
+        <local:HeadsetView x:Name="View" Visibility="Collapsed" />
+    </Grid>
+</Window>
